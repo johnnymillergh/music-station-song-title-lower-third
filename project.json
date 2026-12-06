@@ -1,0 +1,10 @@
+{
+  "name": "Music Station Song Title Lower Third",
+  "createdAt": "2026-12-05T10:55:04.331Z",
+  "createdBy": "hyperframes-desktop",
+  "skillVersions": {
+    "media-use": "6672e8ed841b177cbe41c8282f1bfa61d9e068fc",
+    "hyperframes-core": "6f90ca15a7fc937d9d6cf3ec289f2a26eca3724f",
+    "hyperframes-studio": "6f90ca15a7fc937d9d6cf3ec289f2a26eca3724f"
+  }
+}

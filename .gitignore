@@ -1,0 +1,34 @@
+# HyperFrames runtime state, history and caches
+.hyperframes/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
+
+# Rendered outputs (large; share or archive separately)
+renders/
+lower-third-render.html
+
+# Storyboard scratch (storyboard.html and stills/ are tracked)
+boards/.film.html
+boards/.posed.html
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local Claude settings (project skills are tracked)
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*~

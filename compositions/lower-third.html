@@ -1,0 +1,382 @@
+<template>
+<style>
+#root{position:absolute;inset:0;font-family:"Inter","Noto Sans JP",sans-serif;}
+#lt-wrap{position:absolute;left:340px;top:800px;width:1240px;height:280px;overflow:visible;}
+.lt-svg{position:absolute;left:0;top:0;width:1240px;height:280px;overflow:visible;}
+#lt-glint{position:absolute;left:153px;top:90px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(200,240,255,.95) 0%,rgba(120,200,255,.45) 18%,rgba(120,200,255,0) 60%);opacity:0;}
+.lt-ring{position:absolute;left:203px;top:140px;width:100px;height:100px;border-radius:50%;border:3px solid rgba(160,230,255,.6);opacity:0;}
+#lt-logo{position:absolute;left:231px;top:168px;width:44px;height:44px;opacity:0;filter:drop-shadow(0 0 8px rgba(140,210,255,.9));}
+.lt-text{white-space:nowrap;position:absolute;left:0;width:1240px;text-align:center;color:#fff;text-shadow:3px 3px 0 #1a1f5a,0 0 3px #1a1f5a;opacity:0;}
+#lt-title{top:34px;height:80px;line-height:80px;font-size:82px;font-weight:800;font-style:italic;}
+#lt-credit{top:115px;height:50px;line-height:50px;font-size:42px;font-weight:600;letter-spacing:1px;}
+#lt-credit-label{font-size:28px;margin-right:12px;}
+#lt-artist{top:166px;height:70px;line-height:70px;font-size:67px;font-weight:800;letter-spacing:2px;}
+</style>
+<div data-hf-id="hf-q2b4" id="root" data-composition-variables='[{"id":"title","type":"string","label":"Title (song)","default":"Viva la Vida"},{"id":"creditLabel","type":"string","label":"Credit label","default":"作詞 作曲"},{"id":"creditNames","type":"string","label":"Credit names (composer / lyricist)","default":"Berryman, Buckland, Champion, Martin"},{"id":"artist","type":"string","label":"Artist","default":"COLDPLAY"},{"id":"delay","type":"number","label":"Start delay (seconds)","default":1.2,"min":0,"max":30,"step":0.1},{"id":"hold","type":"number","label":"Hold time after reveal (seconds)","default":4.5,"min":1,"max":30,"step":0.1}]' data-composition-id="lower-third" data-width="1920" data-height="1080">
+<div data-hf-id="hf-uyqq" id="lt-wrap" data-layout-allow-overlap>
+<svg data-hf-id="hf-ib60" class="lt-svg" viewBox="0 0 1240 280">
+<g data-hf-id="hf-cm5n" id="lt-mesh">
+<polygon data-hf-id="hf-e84i" data-pts="P0 P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11" fill="rgba(50,100,230,.3)" />
+<g data-hf-id="hf-af2d" id="lt-faces-settle"><polygon data-hf-id="hf-riu7" data-pts="P2 P3 Q1" fill="rgba(130,170,245,.36)" />
+<polygon data-hf-id="hf-gaj3" data-pts="Q1 P3 Q3" fill="rgba(80,120,235,.3)" />
+<polygon data-hf-id="hf-x1rq" data-pts="P3 P4 P5 Q3" fill="rgba(90,130,235,.3)" />
+<polygon data-hf-id="hf-rnmw" data-pts="Q3 P5 P6 Q4" fill="rgba(120,160,240,.38)" />
+<polygon data-hf-id="hf-nhxx" data-pts="P6 P7 Q4" fill="rgba(60,160,225,.36)" />
+<polygon data-hf-id="hf-o5kg" data-pts="P7 P8 Q4" fill="rgba(50,120,230,.32)" />
+<polygon data-hf-id="hf-8i9y" data-pts="Q4 P8 P9" fill="rgba(170,200,250,.42)" />
+<polygon data-hf-id="hf-6tki" data-pts="Q4 P9 Q5" fill="rgba(170,200,250,.42)" />
+<polygon data-hf-id="hf-xsax" data-pts="Q1 Q2 Q6 Q4 Q3" fill="rgba(180,210,252,.42)" />
+<polygon data-hf-id="hf-jccn" data-pts="Q2 Q6 P10 P11" fill="rgba(100,130,235,.32)" />
+<polygon data-hf-id="hf-dowa" data-pts="P0 Q2 P1" fill="rgba(50,40,140,.4)" />
+<polygon data-hf-id="hf-ebw2" data-pts="P1 Q2 Q1 P2" fill="rgba(140,130,235,.3)" />
+<polygon data-hf-id="hf-kaj4" data-pts="Q6 Q5 P10" fill="rgba(100,130,235,.32)" />
+</g>
+<g data-hf-id="hf-mf8f" id="lt-faces-bright">
+<polygon data-hf-id="hf-ul61" data-pts="P2 P3 Q1" fill="rgba(230,248,255,.7)" />
+<polygon data-hf-id="hf-4rul" data-pts="Q1 P3 Q3" fill="rgba(200,230,255,.65)" />
+<polygon data-hf-id="hf-nf2a" data-pts="P3 P4 P5 Q3" fill="rgba(170,225,250,.6)" />
+<polygon data-hf-id="hf-jc51" data-pts="Q3 P5 P6 Q4" fill="rgba(240,250,255,.8)" />
+<polygon data-hf-id="hf-c4z4" data-pts="P6 P7 Q4" fill="rgba(120,200,245,.6)" />
+<polygon data-hf-id="hf-ila5" data-pts="P7 P8 Q4" fill="rgba(90,170,235,.6)" />
+<polygon data-hf-id="hf-o09r" data-pts="Q4 P8 P9" fill="rgba(235,240,255,.85)" />
+<polygon data-hf-id="hf-zjpf" data-pts="Q4 P9 Q5" fill="rgba(235,240,255,.85)" />
+<polygon data-hf-id="hf-7z27" data-pts="Q1 Q2 Q6 Q4 Q3" fill="rgba(225,235,255,.7)" />
+<polygon data-hf-id="hf-kfsz" data-pts="Q2 Q6 P10 P11" fill="rgba(110,120,220,.5)" />
+<polygon data-hf-id="hf-dtwn" data-pts="P0 Q2 P1" fill="rgba(235,240,255,.7)" />
+<polygon data-hf-id="hf-os6s" data-pts="P1 Q2 Q1 P2" fill="rgba(190,215,255,.6)" />
+<polygon data-hf-id="hf-1xzi" data-pts="Q6 Q5 P10" fill="rgba(110,120,220,.5)" />
+</g>
+<g data-hf-id="hf-ry5k" stroke="#fff" stroke-opacity=".8">
+<line data-hf-id="hf-5l64" data-a="P0" data-b="P1" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-6x6e" data-a="P1" data-b="P2" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-r4og" data-a="P2" data-b="P3" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-0akm" data-a="P3" data-b="P4" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-fcp8" data-a="P4" data-b="P5" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-gg06" data-a="P5" data-b="P6" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-kpo8" data-a="P6" data-b="P7" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-mvp2" data-a="P7" data-b="P8" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-xc9o" data-a="P8" data-b="P9" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-05uv" data-a="P9" data-b="P10" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-h6r6" data-a="P10" data-b="P11" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-3peh" data-a="P11" data-b="P0" stroke-width="2.4" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-zr6e" data-a="P1" data-b="Q2" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-u1z3" data-a="P0" data-b="Q2" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-rkoh" data-a="Q1" data-b="Q2" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-kl0q" data-a="P2" data-b="Q1" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-rxs3" data-a="Q1" data-b="P3" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-qz7y" data-a="P4" data-b="Q3" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-1dnc" data-a="Q3" data-b="P6" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-aadr" data-a="P5" data-b="Q3" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-erth" data-a="Q3" data-b="Q4" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-bx2g" data-a="Q3" data-b="Q5" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-nagn" data-a="P6" data-b="Q4" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-6rni" data-a="P7" data-b="Q4" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-tqp9" data-a="P8" data-b="Q4" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-n5yz" data-a="Q4" data-b="Q5" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-6bqs" data-a="Q4" data-b="P9" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-x8dd" data-a="Q5" data-b="P9" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-w1hd" data-a="Q5" data-b="Q6" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-2xmg" data-a="Q6" data-b="Q4" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-1n9e" data-a="Q6" data-b="Q2" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-su4k" data-a="Q1" data-b="Q3" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-nnas" data-a="Q2" data-b="P3" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-qqfd" data-a="Q2" data-b="P11" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-j8uo" data-a="Q6" data-b="P10" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-8b4p" data-a="Q5" data-b="P10" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-7ett" data-a="Q2" data-b="Q5" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+<line data-hf-id="hf-xzt9" data-a="P1" data-b="Q1" stroke-width="1.6" vector-effect="non-scaling-stroke" />
+</g>
+</g>
+<defs data-hf-id="hf-mh0t"><filter data-hf-id="hf-ijwl" id="lt-glow" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur data-hf-id="hf-dlx7" stdDeviation="5" /></filter><radialGradient data-hf-id="hf-0w3l" id="lt-vg"><stop data-hf-id="hf-yifi" offset="0" stop-color="#fff" stop-opacity="1" /><stop data-hf-id="hf-xszp" offset="0.2" stop-color="#d4f6ff" stop-opacity="0.75" /><stop data-hf-id="hf-2pvi" offset="0.55" stop-color="#6fc8ff" stop-opacity="0.28" /><stop data-hf-id="hf-o0in" offset="1" stop-color="#6fc8ff" stop-opacity="0" /></radialGradient><radialGradient data-hf-id="hf-3hdy" id="lt-wg"><stop data-hf-id="hf-9fr3" offset="0" stop-color="#bffcff" stop-opacity="1" /><stop data-hf-id="hf-379i" offset="0.3" stop-color="#52e4ff" stop-opacity="0.55" /><stop data-hf-id="hf-5yry" offset="1" stop-color="#52e4ff" stop-opacity="0" /></radialGradient></defs>
+<g data-hf-id="hf-vhj4" id="lt-neon">
+<g data-hf-id="hf-hz91" id="lt-neon-halo" filter="url(#lt-glow)" opacity="0">
+<line data-hf-id="hf-7sow" data-a="P0" data-b="Q2" stroke="#5ff0ff" stroke-width="9" stroke-linecap="round" />
+<line data-hf-id="hf-vzmi" data-a="P1" data-b="Q1" stroke="#5ff0ff" stroke-width="9" stroke-linecap="round" />
+<line data-hf-id="hf-81m4" data-a="Q1" data-b="P3" stroke="#5ff0ff" stroke-width="9" stroke-linecap="round" />
+<line data-hf-id="hf-6un5" data-a="Q3" data-b="P6" stroke="#5ff0ff" stroke-width="9" stroke-linecap="round" />
+<line data-hf-id="hf-vdff" data-a="Q4" data-b="P7" stroke="#5ff0ff" stroke-width="9" stroke-linecap="round" />
+<line data-hf-id="hf-cwwm" data-a="Q4" data-b="P8" stroke="#5ff0ff" stroke-width="9" stroke-linecap="round" />
+<line data-hf-id="hf-n78m" data-a="Q2" data-b="Q5" stroke="#5ff0ff" stroke-width="9" stroke-linecap="round" />
+<line data-hf-id="hf-7cox" data-a="Q6" data-b="Q4" stroke="#5ff0ff" stroke-width="9" stroke-linecap="round" />
+</g>
+<g data-hf-id="hf-lcfp" id="lt-neon-mid" opacity="0">
+<line data-hf-id="hf-oypn" data-a="P0" data-b="Q2" stroke="#9ffaff" stroke-width="3" stroke-linecap="round" />
+<line data-hf-id="hf-31c1" data-a="P1" data-b="Q1" stroke="#9ffaff" stroke-width="3" stroke-linecap="round" />
+<line data-hf-id="hf-fdu7" data-a="Q1" data-b="P3" stroke="#9ffaff" stroke-width="3" stroke-linecap="round" />
+<line data-hf-id="hf-wtyq" data-a="Q3" data-b="P6" stroke="#9ffaff" stroke-width="3" stroke-linecap="round" />
+<line data-hf-id="hf-oyr4" data-a="Q4" data-b="P7" stroke="#9ffaff" stroke-width="3" stroke-linecap="round" />
+<line data-hf-id="hf-0079" data-a="Q4" data-b="P8" stroke="#9ffaff" stroke-width="3" stroke-linecap="round" />
+<line data-hf-id="hf-xygl" data-a="Q2" data-b="Q5" stroke="#9ffaff" stroke-width="3" stroke-linecap="round" />
+<line data-hf-id="hf-67te" data-a="Q6" data-b="Q4" stroke="#9ffaff" stroke-width="3" stroke-linecap="round" />
+</g>
+<g data-hf-id="hf-t7sy" id="lt-neon-streaks">
+<line data-hf-id="hf-bpk0" class="lt-streak" data-a="P0" data-b="Q2" pathLength="100" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="26 174" stroke-dashoffset="26" opacity="0" />
+<line data-hf-id="hf-rz42" class="lt-streak" data-a="P1" data-b="Q1" pathLength="100" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="26 174" stroke-dashoffset="26" opacity="0" />
+<line data-hf-id="hf-7e3g" class="lt-streak" data-a="Q1" data-b="P3" pathLength="100" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="26 174" stroke-dashoffset="26" opacity="0" />
+<line data-hf-id="hf-3mib" class="lt-streak" data-a="Q3" data-b="P6" pathLength="100" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="26 174" stroke-dashoffset="26" opacity="0" />
+<line data-hf-id="hf-ywc5" class="lt-streak" data-a="Q4" data-b="P7" pathLength="100" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="26 174" stroke-dashoffset="26" opacity="0" />
+<line data-hf-id="hf-cinq" class="lt-streak" data-a="Q4" data-b="P8" pathLength="100" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="26 174" stroke-dashoffset="26" opacity="0" />
+<line data-hf-id="hf-mfie" class="lt-streak" data-a="Q2" data-b="Q5" pathLength="100" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="26 174" stroke-dashoffset="26" opacity="0" />
+<line data-hf-id="hf-w5ez" class="lt-streak" data-a="Q6" data-b="Q4" pathLength="100" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="26 174" stroke-dashoffset="26" opacity="0" />
+</g>
+</g>
+<g data-hf-id="hf-pylk" id="lt-verts">
+<circle data-hf-id="hf-4bog" class="lt-vglow" data-n="P0" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-0evl" class="lt-vglow" data-n="P1" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-0jeu" class="lt-vglow" data-n="P2" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-sumf" class="lt-vglow" data-n="P3" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-usjo" class="lt-vglow" data-n="P4" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-e2f9" class="lt-vglow" data-n="P5" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-5ji2" class="lt-vglow" data-n="P6" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-m9rv" class="lt-vglow" data-n="P7" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-4lo8" class="lt-vglow" data-n="P8" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-ggsp" class="lt-vglow" data-n="P9" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-uidy" class="lt-vglow" data-n="Q1" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-l6u9" class="lt-vglow" data-n="Q2" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-r2nk" class="lt-vglow" data-n="Q3" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-iqq3" class="lt-vglow" data-n="Q4" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-2itm" class="lt-vglow" data-n="Q5" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-jvx1" class="lt-vglow" data-n="Q6" r="23" fill="url(#lt-vg)" opacity="0" />
+<circle data-hf-id="hf-o262" class="lt-core" data-n="P0" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-1o13" class="lt-core" data-n="P1" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-s8uw" class="lt-core" data-n="P2" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-s619" class="lt-core" data-n="P3" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-h7fa" class="lt-core" data-n="P4" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-f2cz" class="lt-core" data-n="P5" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-rqpg" class="lt-core" data-n="P6" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-z6kp" class="lt-core" data-n="P7" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-2jv6" class="lt-core" data-n="P8" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-6tdr" class="lt-core" data-n="P9" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-abew" class="lt-core" data-n="Q1" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-xu1j" class="lt-core" data-n="Q2" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-amei" class="lt-core" data-n="Q3" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-ccqh" class="lt-core" data-n="Q4" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-47tw" class="lt-core" data-n="Q5" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-mc0z" class="lt-core" data-n="Q6" r="5" fill="#fff" opacity="0" />
+</g>
+<g data-hf-id="hf-7qow" id="lt-worms">
+<g data-hf-id="hf-n3us" class="lt-dot" opacity="0"><circle data-hf-id="hf-75pw" cx="930" cy="219" r="17" fill="url(#lt-wg)" /><circle data-hf-id="hf-vbn5" cx="930" cy="219" r="3.4" fill="#e6fdff" /></g>
+<g data-hf-id="hf-vgqk" class="lt-dot" opacity="0"><circle data-hf-id="hf-g798" cx="445" cy="238" r="17" fill="url(#lt-wg)" /><circle data-hf-id="hf-6pvt" cx="445" cy="238" r="3.4" fill="#e6fdff" /></g>
+<g data-hf-id="hf-u9th" class="lt-dot" opacity="0"><circle data-hf-id="hf-t7pi" cx="560" cy="230" r="17" fill="url(#lt-wg)" /><circle data-hf-id="hf-4ptj" cx="560" cy="230" r="3.4" fill="#e6fdff" /></g>
+<g data-hf-id="hf-uo4i" class="lt-dot" opacity="0"><circle data-hf-id="hf-ryvr" cx="640" cy="140" r="17" fill="url(#lt-wg)" /><circle data-hf-id="hf-gy9s" cx="640" cy="140" r="3.4" fill="#e6fdff" /></g>
+<g data-hf-id="hf-wnnn" class="lt-dot" opacity="0"><circle data-hf-id="hf-ieyn" cx="330" cy="250" r="17" fill="url(#lt-wg)" /><circle data-hf-id="hf-3blk" cx="330" cy="250" r="3.4" fill="#e6fdff" /></g>
+<g data-hf-id="hf-x1yo" class="lt-dot" opacity="0"><circle data-hf-id="hf-dh8o" cx="1020" cy="120" r="17" fill="url(#lt-wg)" /><circle data-hf-id="hf-5nxp" cx="1020" cy="120" r="3.4" fill="#e6fdff" /></g>
+<g data-hf-id="hf-vv1l" class="lt-dot" opacity="0"><circle data-hf-id="hf-ownc" cx="400" cy="130" r="17" fill="url(#lt-wg)" /><circle data-hf-id="hf-gn1p" cx="400" cy="130" r="3.4" fill="#e6fdff" /></g>
+<g data-hf-id="hf-w9cm" class="lt-dot" opacity="0"><circle data-hf-id="hf-3nzd" cx="790" cy="175" r="17" fill="url(#lt-wg)" /><circle data-hf-id="hf-czjy" cx="790" cy="175" r="3.4" fill="#e6fdff" /></g>
+<g data-hf-id="hf-rvzb" class="lt-dot" opacity="0"><circle data-hf-id="hf-4br8" cx="150" cy="150" r="17" fill="url(#lt-wg)" /><circle data-hf-id="hf-tsn5" cx="150" cy="150" r="3.4" fill="#e6fdff" /></g>
+<g data-hf-id="hf-saac" class="lt-dot" opacity="0"><circle data-hf-id="hf-1hg1" cx="1100" cy="205" r="17" fill="url(#lt-wg)" /><circle data-hf-id="hf-th4m" cx="1100" cy="205" r="3.4" fill="#e6fdff" /></g>
+</g>
+</svg>
+<svg data-hf-id="hf-h48x" class="lt-svg" viewBox="0 0 1240 280">
+<g data-hf-id="hf-e0cf" id="lt-rays">
+<line data-hf-id="hf-k1vb" class="lt-ray" x1="253" y1="190" x2="362.2" y2="191.7" pathLength="100" stroke="#fff" stroke-width="3" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-c78r" class="lt-ray" x1="253" y1="190" x2="387.9" y2="242.1" pathLength="100" stroke="#bff6ff" stroke-width="2" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-pwif" class="lt-ray" x1="253" y1="190" x2="376.1" y2="307.1" pathLength="100" stroke="#fff" stroke-width="2" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-ax1i" class="lt-ray" x1="253" y1="190" x2="318.5" y2="369.9" pathLength="100" stroke="#bff6ff" stroke-width="3" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-xccv" class="lt-ray" x1="253" y1="190" x2="217.7" y2="411.3" pathLength="100" stroke="#fff" stroke-width="2" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-mrhp" class="lt-ray" x1="253" y1="190" x2="88" y2="414.3" pathLength="100" stroke="#bff6ff" stroke-width="2" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-0knq" class="lt-ray" x1="253" y1="190" x2="-46.4" y2="368.2" pathLength="100" stroke="#fff" stroke-width="3" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-jh7c" class="lt-ray" x1="253" y1="190" x2="147" y2="204.5" pathLength="100" stroke="#bff6ff" stroke-width="2" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-8o6k" class="lt-ray" x1="253" y1="190" x2="99.2" y2="165.9" pathLength="100" stroke="#fff" stroke-width="2" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-2z0x" class="lt-ray" x1="253" y1="190" x2="78.9" y2="102.2" pathLength="100" stroke="#bff6ff" stroke-width="3" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-jku3" class="lt-ray" x1="253" y1="190" x2="102.2" y2="26.5" pathLength="100" stroke="#fff" stroke-width="2" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-vmie" class="lt-ray" x1="253" y1="190" x2="175.5" y2="-42.6" pathLength="100" stroke="#bff6ff" stroke-width="2" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-q0vm" class="lt-ray" x1="253" y1="190" x2="293.8" y2="-85" pathLength="100" stroke="#fff" stroke-width="3" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-c396" class="lt-ray" x1="253" y1="190" x2="440.1" y2="-83.6" pathLength="100" stroke="#bff6ff" stroke-width="2" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-g5x2" class="lt-ray" x1="253" y1="190" x2="339.7" y2="126.8" pathLength="100" stroke="#fff" stroke-width="2" stroke-dasharray="22 200" stroke-dashoffset="22" />
+<line data-hf-id="hf-up7z" class="lt-ray" x1="253" y1="190" x2="402.4" y2="147.9" pathLength="100" stroke="#bff6ff" stroke-width="3" stroke-dasharray="22 200" stroke-dashoffset="22" />
+</g>
+<g data-hf-id="hf-7nzi" id="lt-parts">
+<circle data-hf-id="hf-zthg" class="lt-part" cx="253" cy="190" r="1.5" fill="#fff" data-dx="100" data-dy="0" opacity="0" />
+<circle data-hf-id="hf-tu0j" class="lt-part" cx="253" cy="190" r="2.5" fill="#9ff" data-dx="409" data-dy="99.7" opacity="0" />
+<circle data-hf-id="hf-nugp" class="lt-part" cx="253" cy="190" r="3.5" fill="#b8d4ff" data-dx="299.3" data-dy="163.1" opacity="0" />
+<circle data-hf-id="hf-ymnn" class="lt-part" cx="253" cy="190" r="2" fill="#caa8ff" data-dx="182.2" data-dy="188.1" opacity="0" />
+<circle data-hf-id="hf-30jh" class="lt-part" cx="253" cy="190" r="3" fill="#7fe9ff" data-dx="77.3" data-dy="178.3" opacity="0" />
+<circle data-hf-id="hf-nc35" class="lt-part" cx="253" cy="190" r="1.5" fill="#fff" data-dx="0" data-dy="142.5" opacity="0" />
+<circle data-hf-id="hf-ter8" class="lt-part" cx="253" cy="190" r="2.5" fill="#9ff" data-dx="-40.2" data-dy="92.7" opacity="0" />
+<circle data-hf-id="hf-8t6m" class="lt-part" cx="253" cy="190" r="3.5" fill="#b8d4ff" data-dx="-270.4" data-dy="279.1" opacity="0" />
+<circle data-hf-id="hf-pnmy" class="lt-part" cx="253" cy="190" r="2" fill="#caa8ff" data-dx="-323.6" data-dy="176.3" opacity="0" />
+<circle data-hf-id="hf-k5o6" class="lt-part" cx="253" cy="190" r="3" fill="#7fe9ff" data-dx="-121.8" data-dy="238.1" opacity="0" />
+<circle data-hf-id="hf-lpxo" class="lt-part" cx="253" cy="190" r="1.5" fill="#fff" data-dx="-176.2" data-dy="163.2" opacity="0" />
+<circle data-hf-id="hf-fczi" class="lt-part" cx="253" cy="190" r="2.5" fill="#9ff" data-dx="-184.5" data-dy="89.9" opacity="0" />
+<circle data-hf-id="hf-lwym" class="lt-part" cx="253" cy="190" r="3.5" fill="#b8d4ff" data-dx="-154.5" data-dy="31.1" opacity="0" />
+<circle data-hf-id="hf-tyq3" class="lt-part" cx="253" cy="190" r="2" fill="#caa8ff" data-dx="-99.9" data-dy="-3.9" opacity="0" />
+<circle data-hf-id="hf-igxd" class="lt-part" cx="253" cy="190" r="3" fill="#7fe9ff" data-dx="-401.4" data-dy="-115.6" opacity="0" />
+<circle data-hf-id="hf-1q27" class="lt-part" cx="253" cy="190" r="1.5" fill="#fff" data-dx="-287.5" data-dy="-174.6" opacity="0" />
+<circle data-hf-id="hf-2o41" class="lt-part" cx="253" cy="190" r="2.5" fill="#9ff" data-dx="-168.8" data-dy="-195" opacity="0" />
+<circle data-hf-id="hf-jnqt" class="lt-part" cx="253" cy="190" r="3.5" fill="#b8d4ff" data-dx="-228.4" data-dy="-76.3" opacity="0" />
+<circle data-hf-id="hf-j6te" class="lt-part" cx="253" cy="190" r="2" fill="#caa8ff" data-dx="-141.2" data-dy="-95.4" opacity="0" />
+<circle data-hf-id="hf-fz9o" class="lt-part" cx="253" cy="190" r="3" fill="#7fe9ff" data-dx="-65" data-dy="-84.4" opacity="0" />
+<circle data-hf-id="hf-o6dv" class="lt-part" cx="253" cy="190" r="1.5" fill="#fff" data-dx="-95.6" data-dy="-337.5" opacity="0" />
+<circle data-hf-id="hf-i7gy" class="lt-part" cx="253" cy="190" r="2.5" fill="#9ff" data-dx="41.8" data-dy="-298.4" opacity="0" />
+<circle data-hf-id="hf-m69t" class="lt-part" cx="253" cy="190" r="3.5" fill="#b8d4ff" data-dx="138.3" data-dy="-233" opacity="0" />
+<circle data-hf-id="hf-yqhu" class="lt-part" cx="253" cy="190" r="2" fill="#caa8ff" data-dx="187.4" data-dy="-156.1" opacity="0" />
+<circle data-hf-id="hf-3njs" class="lt-part" cx="253" cy="190" r="3" fill="#7fe9ff" data-dx="190.5" data-dy="-82.5" opacity="0" />
+<circle data-hf-id="hf-42gm" class="lt-part" cx="253" cy="190" r="1.5" fill="#fff" data-dx="156.5" data-dy="-24.9" opacity="0" />
+<circle data-hf-id="hf-0m9g" class="lt-part" cx="253" cy="190" r="2.5" fill="#9ff" data-dx="70.7" data-dy="-53" opacity="0" />
+<circle data-hf-id="hf-gm40" class="lt-part" cx="253" cy="190" r="3.5" fill="#b8d4ff" data-dx="383.1" data-dy="-146.4" opacity="0" />
+<circle data-hf-id="hf-0le2" class="lt-part" cx="253" cy="190" r="2" fill="#caa8ff" data-dx="365.4" data-dy="-43.4" opacity="0" />
+<circle data-hf-id="hf-ahyn" class="lt-part" cx="253" cy="190" r="3" fill="#7fe9ff" data-dx="306.2" data-dy="36.4" opacity="0" />
+</g>
+</svg>
+<div data-hf-id="hf-oew2" id="lt-glint"></div>
+<div data-hf-id="hf-bq5u" class="lt-ring" id="lt-ring-a"></div>
+<div data-hf-id="hf-7s1t" class="lt-ring" id="lt-ring-b"></div>
+<div data-hf-id="hf-70e0" class="lt-ring" id="lt-ring-c"></div>
+<img data-hf-id="hf-7wtp" id="lt-logo" src="assets/Music Station Logo.png" />
+<div data-hf-id="hf-hjds" class="lt-text" id="lt-title" data-var-text="title">Viva la Vida</div>
+<div data-hf-id="hf-qnf6" class="lt-text" id="lt-credit"><span data-hf-id="hf-pdv3" id="lt-credit-label" data-var-text="creditLabel">作詞 作曲</span><span data-hf-id="hf-zpy7" id="lt-credit-names" data-var-text="creditNames">Berryman, Buckland, Champion, Martin</span></div>
+<div data-hf-id="hf-urd2" class="lt-text" id="lt-artist" data-var-text="artist">COLDPLAY</div>
+</div>
+<script>
+const vars=(window.__hyperframes&&window.__hyperframes.getVariables?window.__hyperframes.getVariables():null)||{}
+function pick(k,d){return vars[k]!==undefined&&vars[k]!==null&&vars[k]!==""?vars[k]:d}
+document.getElementById("lt-title").textContent=pick("title","Viva la Vida")
+document.getElementById("lt-credit-label").textContent=pick("creditLabel","作詞 作曲")
+document.getElementById("lt-credit-names").textContent=pick("creditNames","Berryman, Buckland, Champion, Martin")
+document.getElementById("lt-artist").textContent=pick("artist","COLDPLAY")
+const start=Math.max(0,parseFloat(pick("delay",1.2))||1.2)
+const holdSec=Math.max(1,Math.min(30,parseFloat(pick("hold",4.5))||4.5))
+const exitAt=start+1.1+holdSec
+const driftEnd=Math.max(start+2.3,exitAt-0.1)
+const settle=start+1.8
+document.querySelectorAll(".lt-text").forEach(function(el){
+const r=document.createRange()
+r.selectNodeContents(el)
+const w=r.getBoundingClientRect().width
+if(w>1060){el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*1060/w)+"px"}
+})
+const nodes={P0:{x:75,y:240},P1:{x:107,y:200},P2:{x:172,y:59},P3:{x:469,y:22},P4:{x:610,y:33},P5:{x:966,y:26},P6:{x:1030,y:46},P7:{x:1082,y:83},P8:{x:1150,y:152},P9:{x:1161,y:240},P10:{x:1104,y:303},P11:{x:160,y:292},Q1:{x:253,y:84},Q2:{x:253,y:190},Q3:{x:668,y:96},Q4:{x:989,y:198},Q5:{x:870,y:235},Q6:{x:723,y:239}}
+const polys=document.querySelectorAll("[data-pts]")
+const lines=document.querySelectorAll("[data-a]")
+const dotsAtNodes=document.querySelectorAll("[data-n]")
+function render(){
+polys.forEach(function(el){
+const pts=el.dataset.pts.split(" ").map(function(k){
+return [nodes[k].x,nodes[k].y]
+})
+el.setAttribute("points",pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" "))
+})
+lines.forEach(function(el){
+const a=nodes[el.dataset.a]
+const b=nodes[el.dataset.b]
+el.setAttribute("x1",a.x)
+el.setAttribute("y1",a.y)
+el.setAttribute("x2",b.x)
+el.setAttribute("y2",b.y)
+})
+dotsAtNodes.forEach(function(el){
+const n=nodes[el.dataset.n]
+el.setAttribute("cx",n.x)
+el.setAttribute("cy",n.y)
+})
+}
+render()
+const tl=gsap.timeline({paused:true})
+function centre(keys){
+let sx=0
+let sy=0
+keys.forEach(function(k){
+sx+=nodes[k].x
+sy+=nodes[k].y
+})
+return {x:sx/keys.length,y:sy/keys.length}
+}
+function delayAt(c,i,span){
+const d=Math.sqrt(Math.pow(c.x-253,2)+Math.pow(c.y-190,2))/950
+const j=((i*37)%11)/11
+return Math.min(span,d*span*0.8+j*span*0.25)
+}
+document.querySelectorAll("#lt-mesh > polygon").forEach(function(el){
+tl.fromTo(el,{opacity:0},{opacity:1,duration:0.7,ease:"power1.inOut"},start+0.4)
+})
+document.querySelectorAll("#lt-mesh line").forEach(function(el,i){
+const c=centre([el.dataset.a,el.dataset.b])
+tl.fromTo(el,{opacity:0},{opacity:1,duration:0.3,ease:"power1.out"},start+0.08+delayAt(c,i,0.7))
+})
+document.querySelectorAll("#lt-verts circle[data-n]").forEach(function(el,i){
+const c=centre([el.dataset.n])
+tl.fromTo(el,{opacity:0},{opacity:1,duration:0.25,ease:"power1.out"},start+0.08+delayAt(c,i+5,0.7))
+})
+document.querySelectorAll("#lt-faces-settle polygon").forEach(function(el,i){
+const c=centre(el.dataset.pts.split(" "))
+tl.fromTo(el,{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},start+0.3+delayAt(c,i+2,0.7))
+})
+document.querySelectorAll("#lt-faces-bright polygon").forEach(function(el,i){
+const c=centre(el.dataset.pts.split(" "))
+tl.fromTo(el,{opacity:0},{opacity:0.8,duration:0.25,ease:"power2.in"},start+0.45+delayAt(c,i+7,0.3))
+})
+tl.fromTo("#lt-faces-settle",{opacity:0.45},{opacity:1,duration:1.2,ease:"power1.inOut"},start+0.9)
+tl.to("#lt-faces-bright",{opacity:0,duration:0.55,ease:"power2.inOut"},start+0.95)
+tl.fromTo("#lt-glint",{opacity:0,scale:0.1},{opacity:1,scale:0.6,duration:0.12,ease:"power2.out"},start)
+tl.to("#lt-glint",{scale:2.4,opacity:0.55,duration:0.5,ease:"power3.out"},start+0.12)
+tl.to("#lt-glint",{scale:1.6,opacity:0.35,duration:0.7,ease:"power1.out"},start+0.62)
+tl.to("#lt-glint",{opacity:0,duration:0.5,ease:"power1.in"},start+1.32)
+tl.fromTo("#lt-logo",{opacity:0,scale:0.05},{opacity:1,duration:0.12,ease:"none"},start+0.04)
+tl.fromTo("#lt-logo",{scale:0.05},{scale:1,duration:0.75,ease:"expo.out",immediateRender:false},start+0.04)
+tl.to("#lt-logo",{opacity:0,duration:0.35,ease:"power1.in"},start+1.3)
+tl.fromTo("#lt-ring-a",{scale:0.3,opacity:0.9},{scale:3.2,opacity:0,duration:0.9,ease:"power2.out",immediateRender:false},start+0.1)
+tl.fromTo("#lt-ring-b",{scale:0.2,opacity:0.7},{scale:4.2,opacity:0,duration:1.15,ease:"power2.out",immediateRender:false},start+0.22)
+tl.fromTo("#lt-ring-c",{scale:0.3,opacity:0.5},{scale:2.4,opacity:0,duration:0.9,ease:"power1.out",immediateRender:false},start+0.75)
+document.querySelectorAll(".lt-ray").forEach(function(el,i){
+tl.fromTo(el,{strokeDashoffset:22,opacity:1},{strokeDashoffset:-100,opacity:0,duration:0.55+(i%3)*0.12,ease:"power2.out"},start+0.04+(i%4)*0.03)
+})
+document.querySelectorAll(".lt-part").forEach(function(el,i){
+const t0=start+0.05+(i%6)*0.025
+const d=0.75+(i%5)*0.14
+tl.fromTo(el,{x:0,y:0},{x:parseFloat(el.dataset.dx),y:parseFloat(el.dataset.dy),duration:d,ease:"power3.out"},t0)
+tl.fromTo(el,{opacity:0},{opacity:1,duration:0.06,ease:"none"},t0)
+tl.fromTo(el,{opacity:1},{opacity:0,duration:d-0.06,ease:"power1.in",immediateRender:false},t0+0.06)
+})
+tl.fromTo("#lt-neon-halo",{opacity:0},{opacity:0.9,duration:0.35,ease:"power2.in"},start+0.55)
+tl.to("#lt-neon-halo",{opacity:0.35,duration:0.9,ease:"power2.out"},start+1.0)
+tl.fromTo("#lt-neon-mid",{opacity:0},{opacity:0.95,duration:0.35,ease:"power2.in"},start+0.55)
+tl.to("#lt-neon-mid",{opacity:0.45,duration:0.9,ease:"power2.out"},start+1.0)
+document.querySelectorAll(".lt-streak").forEach(function(el,i){
+tl.fromTo(el,{opacity:0,strokeDashoffset:26},{opacity:1,strokeDashoffset:-100,duration:0.55,ease:"power1.inOut"},start+0.6+i*0.09)
+tl.to(el,{opacity:0,duration:0.1,ease:"none"},start+1.15+i*0.09)
+})
+document.querySelectorAll(".lt-streak").forEach(function(el,i){
+for(let k=0;k<12;k++){
+const t0=start+2.2+i*0.28+k*2.4
+if(t0+1.05>exitAt-0.1){break}
+tl.fromTo(el,{opacity:0,strokeDashoffset:26},{opacity:0.9,strokeDashoffset:-100,duration:0.9,ease:"power1.inOut",immediateRender:false},t0)
+tl.to(el,{opacity:0,duration:0.15,ease:"none"},t0+0.9)
+}
+})
+tl.fromTo(".lt-text",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.4,stagger:0.05,ease:"power2.out"},start+0.1)
+document.querySelectorAll(".lt-vglow").forEach(function(el,i){
+const p=0.55+((i*7)%5)*0.16
+const st=start+1.35+((i*5)%7)*0.12
+const n=Math.max(0,Math.floor((driftEnd-st)/p)-1)
+tl.fromTo(el,{opacity:1,attr:{r:23}},{opacity:0.4,attr:{r:15},duration:p,ease:"sine.inOut",yoyo:true,repeat:n,immediateRender:false},st)
+})
+document.querySelectorAll(".lt-dot").forEach(function(el,i){
+tl.fromTo(el,{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},start+0.8+i*0.06)
+const d=0.8+((i*3)%5)*0.17
+const st=settle+((i*7)%9)*0.11
+const n=Math.max(0,Math.floor((driftEnd-st)/d)-1)
+tl.fromTo(el,{opacity:1},{opacity:0.06,duration:d,ease:"sine.inOut",yoyo:true,repeat:n,immediateRender:false},st)
+tl.fromTo(el,{x:0,y:0},{x:(((i*13)%9)-4)*4,y:(((i*5)%7)-3)*4,duration:driftEnd-settle,ease:"sine.inOut",immediateRender:false},settle)
+})
+tl.to(nodes.Q3,{x:633,y:116,duration:driftEnd-settle,ease:"power1.inOut"},settle)
+tl.to(nodes.Q4,{x:964,y:210,duration:driftEnd-settle,ease:"power1.inOut"},settle)
+tl.to(nodes.Q5,{x:830,y:257,duration:driftEnd-settle,ease:"power1.inOut"},settle)
+tl.to(nodes.Q6,{x:693,y:254,duration:driftEnd-settle,ease:"power1.inOut"},settle)
+tl.eventCallback("onUpdate",render)
+tl.to("#lt-wrap",{opacity:0,duration:0.47,ease:"power2.in"},exitAt-0.03)
+window.__timelines["lower-third"]=tl
+</script>
+</template>
+
+
+
+
+
+
+
+
+
+
+
+
