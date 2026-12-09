@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 132 132">
+  <defs>
+    <clipPath id="badgeClip"><circle cx="66" cy="80" r="48"/></clipPath>
+    <clipPath id="coneClip">
+      <path d="M0 0 H132 V52 H98 L92 46 L85 41 L77 38.5 L66 38 L55 38.5 L47 41 L40 46 L34 52 H0 Z"/>
+    </clipPath>
+  </defs>
+  
+  
+<g id="santa-hat">
+  <g id="hat-shadow" clip-path="url(#badgeClip)">
+    <path d="M34 52 L40 46 L47 41 L55 38.5 L66 38 L77 38.5 L85 41 L92 46 L98 52" fill="none" stroke="#062B52" stroke-width="5" stroke-opacity=".22"/>
+  </g>
+  <g id="cone" clip-path="url(#coneClip)">
+    <path d="M40 43 L44 22 L53 12 L65 6 L77 4 L89 7 L100 12 L108 18 L115 25 L110 30 L103 32 L98 49 L92 43 L85 38 L77 35.5 L66 35 L55 35.5 L47 38 Z" fill="#6E0C19"/>
+    
+    <polygon points="40,43 44,22 68,36" fill="#8E1225" />
+    <polygon points="44,22 53,12 68,36" fill="#B0182C" />
+    <polygon points="53,12 65,6 68,36" fill="#D2243A" />
+    <polygon points="65,6 77,4 68,36" fill="#EE4C59" />
+    <polygon points="77,4 89,7 68,36" fill="#E63A4C" />
+    <polygon points="89,7 100,12 68,36" fill="#CB2036" />
+    <polygon points="100,12 108,18 68,36" fill="#AE172B" />
+    <polygon points="108,18 115,25 68,36" fill="#931226" />
+    <polygon points="115,25 110,30 68,36" fill="#A8162A" />
+    <polygon points="110,30 103,32 68,36" fill="#8C1122" />
+    <polygon points="103,32 98,49 68,36" fill="#76101E" />
+    <polygon points="98,49 40,43 68,36" fill="#6E0C19" />
+    <path d="M40 43 L44 22 L53 12 L65 6 L77 4 L89 7 L100 12 L108 18 L115 25 L110 30 L103 32 L98 49 L92 43 L85 38 L77 35.5 L66 35 L55 35.5 L47 38" fill="none" stroke="#7A0F1F" stroke-width="1.2" stroke-opacity=".5" stroke-linejoin="round"/>
+    <path d="M53 12 L65 6 L77 4 L89 7" fill="none" stroke="#F78F97" stroke-width="1.1" stroke-opacity=".65" stroke-linecap="round"/>
+  </g>
+  <g id="band">
+    <path d="M32 42 L39 33 L47 28 L56 24 L66 23 L76 24 L85 28 L93 33 L100 42 L98 52 L92 46 L85 41 L77 38.5 L66 38 L55 38.5 L47 41 L40 46 L34 52 Z" fill="#EAF2F9"/>
+    
+    <polygon points="32,42 39,33 40,46 34,52" fill="#DDEAF4" />
+    <polygon points="39,33 47,28 47,41 40,46" fill="#EFF6FB" />
+    <polygon points="47,28 56,24 55,38.5 47,41" fill="#FAFCFE" />
+    <polygon points="56,24 66,23 66,38 55,38.5" fill="#FFFFFF" />
+    <polygon points="66,23 76,24 77,38.5 66,38" fill="#F7FBFE" />
+    <polygon points="76,24 85,28 85,41 77,38.5" fill="#E6F1F8" />
+    <polygon points="85,28 93,33 92,46 85,41" fill="#CFE0ED" />
+    <polygon points="93,33 100,42 98,52 92,46" fill="#B8CCDE" />
+    <path d="M34 52 L40 46 L47 41 L55 38.5 L66 38 L77 38.5 L85 41 L92 46 L98 52" fill="none" stroke="#A9C0D3" stroke-width="1.6" stroke-opacity=".9"/>
+    <path d="M32 42 L39 33 L47 28 L56 24 L66 23 L76 24 L85 28 L93 33 L100 42" fill="none" stroke="#8FA8BD" stroke-width=".9" stroke-opacity=".55"/>
+  </g>
+  <g id="pom-pom">
+    <path d="M118 17 L123.5 17.8 L127.5 21.5 L128 26.5 L125.5 31 L121 34 L116 33.5 L112 30 L110.5 25 L113.5 20 Z" fill="#F2F8FC"/>
+    
+    <polygon points="118,17 123.5,17.8 119,26" fill="#FFFFFF" />
+    <polygon points="123.5,17.8 127.5,21.5 119,26" fill="#F6FAFD" />
+    <polygon points="127.5,21.5 128,26.5 119,26" fill="#E8F2F9" />
+    <polygon points="128,26.5 125.5,31 119,26" fill="#D6E4EF" />
+    <polygon points="125.5,31 121,34 119,26" fill="#C4D7E6" />
+    <polygon points="121,34 116,33.5 119,26" fill="#B5CADD" />
+    <polygon points="116,33.5 112,30 119,26" fill="#D0E0EC" />
+    <polygon points="112,30 110.5,25 119,26" fill="#E5F0F7" />
+    <polygon points="110.5,25 113.5,20 119,26" fill="#F4FAFD" />
+    <polygon points="113.5,20 118,17 119,26" fill="#FFFFFF" />
+    <path d="M118 17 L123.5 17.8 L127.5 21.5 L128 26.5 L125.5 31 L121 34 L116 33.5 L112 30 L110.5 25 L113.5 20 Z" fill="none" stroke="#8FA8BD" stroke-width=".9" stroke-opacity=".5" stroke-linejoin="round"/>
+  </g>
+</g>
+</svg>
