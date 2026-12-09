@@ -10,7 +10,8 @@
 )
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
-$duration = [math]::Round($Delay + 1.1 + $Hold + 0.5, 2)
+$pace = [math]::Max(0.6, [math]::Min(3, $Delay / 1.2))
+$duration = [math]::Round($Delay + (1.8 * $pace) + $Hold + 0.5, 2)
 $values = [ordered]@{ title = $Title; creditLabel = $CreditLabel; creditNames = $CreditNames; artist = $Artist; delay = $Delay; hold = $Hold } | ConvertTo-Json -Compress
 $values = $values.Replace("'", "&#39;")
 $html = @"

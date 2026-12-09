@@ -237,41 +237,61 @@ document.getElementById("lt-credit-names").textContent=pick("creditNames","Berry
 document.getElementById("lt-artist").textContent=pick("artist","COLDPLAY")
 const start=Math.max(0,parseFloat(pick("delay",1.2))||1.2)
 const holdSec=Math.max(1,Math.min(30,parseFloat(pick("hold",4.5))||4.5))
-const exitAt=start+1.1+holdSec
-const driftEnd=Math.max(start+2.3,exitAt-0.1)
-const settle=start+1.8
+const pace=Math.max(0.6,Math.min(3,start/1.2))
+const entranceDur=1.8*pace
+const settle=start+entranceDur
+const exitAt=settle+holdSec
+const driftEnd=Math.max(settle,exitAt-0.1)
+function measure(el){const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width}
+const maxTextW=1030
 document.querySelectorAll(".lt-text").forEach(function(el){
-const r=document.createRange()
-r.selectNodeContents(el)
-const w=r.getBoundingClientRect().width
-if(w>1060){el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*1060/w)+"px"}
+const w=measure(el)
+if(w>maxTextW){el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*maxTextW/w)+"px"}
 })
+const widest=Math.max(measure(document.getElementById("lt-title")),measure(document.getElementById("lt-credit")),measure(document.getElementById("lt-artist")))
 const nodes={P0:{x:75,y:240},P1:{x:107,y:200},P2:{x:172,y:59},P3:{x:469,y:22},P4:{x:610,y:33},P5:{x:966,y:26},P6:{x:1030,y:46},P7:{x:1082,y:83},P8:{x:1150,y:152},P9:{x:1161,y:240},P10:{x:1104,y:303},P11:{x:160,y:292},Q1:{x:253,y:84},Q2:{x:253,y:190},Q3:{x:668,y:96},Q4:{x:989,y:198},Q5:{x:870,y:235},Q6:{x:723,y:239}}
+const crystalW=Math.max(760,Math.min(1220,widest+190))
+const k=crystalW/1086
+const mapX=function(x){return (x-620)*k+620}
 const polys=document.querySelectorAll("[data-pts]")
 const lines=document.querySelectorAll("[data-a]")
 const dotsAtNodes=document.querySelectorAll("[data-n]")
 function render(){
 polys.forEach(function(el){
 const pts=el.dataset.pts.split(" ").map(function(k){
-return [nodes[k].x,nodes[k].y]
+return [mapX(nodes[k].x),nodes[k].y]
 })
 el.setAttribute("points",pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" "))
 })
 lines.forEach(function(el){
 const a=nodes[el.dataset.a]
 const b=nodes[el.dataset.b]
-el.setAttribute("x1",a.x)
+el.setAttribute("x1",mapX(a.x))
 el.setAttribute("y1",a.y)
-el.setAttribute("x2",b.x)
+el.setAttribute("x2",mapX(b.x))
 el.setAttribute("y2",b.y)
 })
 dotsAtNodes.forEach(function(el){
 const n=nodes[el.dataset.n]
-el.setAttribute("cx",n.x)
+el.setAttribute("cx",mapX(n.x))
 el.setAttribute("cy",n.y)
 })
 }
 render()
+document.querySelectorAll(".lt-ray").forEach(function(el){
+el.setAttribute("x1",mapX(parseFloat(el.getAttribute("x1"))))
+el.setAttribute("x2",mapX(parseFloat(el.getAttribute("x2"))))
+})
+document.querySelectorAll(".lt-part").forEach(function(el){
+el.setAttribute("cx",mapX(parseFloat(el.getAttribute("cx"))))
+el.setAttribute("data-dx",parseFloat(el.getAttribute("data-dx"))*k)
+})
+document.querySelectorAll("#lt-worms circle").forEach(function(el){
+el.setAttribute("cx",mapX(parseFloat(el.getAttribute("cx"))))
+})
+document.getElementById("lt-logo").style.left=(mapX(253)-22)+"px"
+document.getElementById("lt-glint").style.left=(mapX(253)-100)+"px"
+document.querySelectorAll(".lt-ring").forEach(function(el){el.style.left=(mapX(253)-50)+"px"})
 const tl=gsap.timeline({paused:true})
 function centre(keys){
 let sx=0
@@ -287,82 +307,92 @@ const d=Math.sqrt(Math.pow(c.x-253,2)+Math.pow(c.y-190,2))/950
 const j=((i*37)%11)/11
 return Math.min(span,d*span*0.8+j*span*0.25)
 }
+const entryTl=gsap.timeline()
 document.querySelectorAll("#lt-mesh > polygon").forEach(function(el){
-tl.fromTo(el,{opacity:0},{opacity:1,duration:0.7,ease:"power1.inOut"},start+0.4)
+entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.7,ease:"power1.inOut"},0.4)
 })
 document.querySelectorAll("#lt-mesh line").forEach(function(el,i){
 const c=centre([el.dataset.a,el.dataset.b])
-tl.fromTo(el,{opacity:0},{opacity:1,duration:0.3,ease:"power1.out"},start+0.08+delayAt(c,i,0.7))
+entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.3,ease:"power1.out"},0.08+delayAt(c,i,0.7))
 })
 document.querySelectorAll("#lt-verts circle[data-n]").forEach(function(el,i){
 const c=centre([el.dataset.n])
-tl.fromTo(el,{opacity:0},{opacity:1,duration:0.25,ease:"power1.out"},start+0.08+delayAt(c,i+5,0.7))
+entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.25,ease:"power1.out"},0.08+delayAt(c,i+5,0.7))
 })
 document.querySelectorAll("#lt-faces-settle polygon").forEach(function(el,i){
 const c=centre(el.dataset.pts.split(" "))
-tl.fromTo(el,{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},start+0.3+delayAt(c,i+2,0.7))
+entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},0.3+delayAt(c,i+2,0.7))
 })
 document.querySelectorAll("#lt-faces-bright polygon").forEach(function(el,i){
 const c=centre(el.dataset.pts.split(" "))
-tl.fromTo(el,{opacity:0},{opacity:0.8,duration:0.25,ease:"power2.in"},start+0.45+delayAt(c,i+7,0.3))
+entryTl.fromTo(el,{opacity:0},{opacity:0.8,duration:0.25,ease:"power2.in"},0.45+delayAt(c,i+7,0.3))
 })
-tl.fromTo("#lt-faces-settle",{opacity:0.45},{opacity:1,duration:1.2,ease:"power1.inOut"},start+0.9)
-tl.to("#lt-faces-bright",{opacity:0,duration:0.55,ease:"power2.inOut"},start+0.95)
-tl.fromTo("#lt-glint",{opacity:0,scale:0.1},{opacity:1,scale:0.6,duration:0.12,ease:"power2.out"},start)
-tl.to("#lt-glint",{scale:2.4,opacity:0.55,duration:0.5,ease:"power3.out"},start+0.12)
-tl.to("#lt-glint",{scale:1.6,opacity:0.35,duration:0.7,ease:"power1.out"},start+0.62)
-tl.to("#lt-glint",{opacity:0,duration:0.5,ease:"power1.in"},start+1.32)
-tl.fromTo("#lt-logo",{opacity:0,scale:0.05},{opacity:1,duration:0.12,ease:"none"},start+0.04)
-tl.fromTo("#lt-logo",{scale:0.05},{scale:1,duration:0.75,ease:"expo.out",immediateRender:false},start+0.04)
-tl.to("#lt-logo",{opacity:0,duration:0.35,ease:"power1.in"},start+1.3)
-tl.fromTo("#lt-ring-a",{scale:0.3,opacity:0.9},{scale:3.2,opacity:0,duration:0.9,ease:"power2.out",immediateRender:false},start+0.1)
-tl.fromTo("#lt-ring-b",{scale:0.2,opacity:0.7},{scale:4.2,opacity:0,duration:1.15,ease:"power2.out",immediateRender:false},start+0.22)
-tl.fromTo("#lt-ring-c",{scale:0.3,opacity:0.5},{scale:2.4,opacity:0,duration:0.9,ease:"power1.out",immediateRender:false},start+0.75)
+entryTl.fromTo("#lt-faces-settle",{opacity:0.45},{opacity:1,duration:1.2,ease:"power1.inOut"},0.9)
+entryTl.to("#lt-faces-bright",{opacity:0,duration:0.55,ease:"power2.inOut"},0.95)
+entryTl.fromTo("#lt-glint",{opacity:0,scale:0.1},{opacity:1,scale:0.6,duration:0.12,ease:"power2.out"},0)
+entryTl.to("#lt-glint",{scale:2.4,opacity:0.55,duration:0.5,ease:"power3.out"},0.12)
+entryTl.to("#lt-glint",{scale:1.6,opacity:0.35,duration:0.7,ease:"power1.out"},0.62)
+entryTl.to("#lt-glint",{opacity:0,duration:0.5,ease:"power1.in"},1.32)
+entryTl.fromTo("#lt-logo",{opacity:0,scale:0.05},{opacity:1,duration:0.12,ease:"none"},0.04)
+entryTl.fromTo("#lt-logo",{scale:0.05},{scale:1,duration:0.75,ease:"expo.out",immediateRender:false},0.04)
+entryTl.to("#lt-logo",{opacity:0,duration:0.35,ease:"power1.in"},1.3)
+entryTl.fromTo("#lt-ring-a",{scale:0.3,opacity:0.9},{scale:3.2,opacity:0,duration:0.9,ease:"power2.out",immediateRender:false},0.1)
+entryTl.fromTo("#lt-ring-b",{scale:0.2,opacity:0.7},{scale:4.2,opacity:0,duration:1.15,ease:"power2.out",immediateRender:false},0.22)
+entryTl.fromTo("#lt-ring-c",{scale:0.3,opacity:0.5},{scale:2.4,opacity:0,duration:0.9,ease:"power1.out",immediateRender:false},0.75)
 document.querySelectorAll(".lt-ray").forEach(function(el,i){
-tl.fromTo(el,{strokeDashoffset:22,opacity:1},{strokeDashoffset:-100,opacity:0,duration:0.55+(i%3)*0.12,ease:"power2.out"},start+0.04+(i%4)*0.03)
+entryTl.fromTo(el,{strokeDashoffset:22,opacity:1},{strokeDashoffset:-100,opacity:0,duration:0.55+(i%3)*0.12,ease:"power2.out"},0.04+(i%4)*0.03)
 })
 document.querySelectorAll(".lt-part").forEach(function(el,i){
-const t0=start+0.05+(i%6)*0.025
+const t0=0.05+(i%6)*0.025
 const d=0.75+(i%5)*0.14
-tl.fromTo(el,{x:0,y:0},{x:parseFloat(el.dataset.dx),y:parseFloat(el.dataset.dy),duration:d,ease:"power3.out"},t0)
-tl.fromTo(el,{opacity:0},{opacity:1,duration:0.06,ease:"none"},t0)
-tl.fromTo(el,{opacity:1},{opacity:0,duration:d-0.06,ease:"power1.in",immediateRender:false},t0+0.06)
+entryTl.fromTo(el,{x:0,y:0},{x:parseFloat(el.dataset.dx),y:parseFloat(el.dataset.dy),duration:d,ease:"power3.out"},t0)
+entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.06,ease:"none"},t0)
+entryTl.fromTo(el,{opacity:1},{opacity:0,duration:d-0.06,ease:"power1.in",immediateRender:false},t0+0.06)
 })
-tl.fromTo("#lt-neon-halo",{opacity:0},{opacity:0.9,duration:0.35,ease:"power2.in"},start+0.55)
-tl.to("#lt-neon-halo",{opacity:0.35,duration:0.9,ease:"power2.out"},start+1.0)
-tl.fromTo("#lt-neon-mid",{opacity:0},{opacity:0.95,duration:0.35,ease:"power2.in"},start+0.55)
-tl.to("#lt-neon-mid",{opacity:0.45,duration:0.9,ease:"power2.out"},start+1.0)
+entryTl.fromTo("#lt-neon-halo",{opacity:0},{opacity:0.9,duration:0.35,ease:"power2.in"},0.55)
+entryTl.to("#lt-neon-halo",{opacity:0.35,duration:0.9,ease:"power2.out"},1.0)
+entryTl.fromTo("#lt-neon-mid",{opacity:0},{opacity:0.95,duration:0.35,ease:"power2.in"},0.55)
+entryTl.to("#lt-neon-mid",{opacity:0.45,duration:0.9,ease:"power2.out"},1.0)
 document.querySelectorAll(".lt-streak").forEach(function(el,i){
-tl.fromTo(el,{opacity:0,strokeDashoffset:26},{opacity:1,strokeDashoffset:-100,duration:0.55,ease:"power1.inOut"},start+0.6+i*0.09)
-tl.to(el,{opacity:0,duration:0.1,ease:"none"},start+1.15+i*0.09)
+entryTl.fromTo(el,{opacity:0,strokeDashoffset:26},{opacity:1,strokeDashoffset:-100,duration:0.55,ease:"power1.inOut"},0.6+i*0.09)
+entryTl.to(el,{opacity:0,duration:0.1,ease:"none"},1.15+i*0.09)
 })
+entryTl.fromTo(".lt-text",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.4,stagger:0.05,ease:"power2.out"},0.1)
+document.querySelectorAll(".lt-dot").forEach(function(el,i){
+entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},0.8+i*0.06)
+})
+entryTl.timeScale(1/pace)
+tl.add(entryTl,start)
 document.querySelectorAll(".lt-streak").forEach(function(el,i){
-for(let k=0;k<12;k++){
-const t0=start+2.2+i*0.28+k*2.4
+for(let k=0;k<20;k++){
+const t0=settle+0.4+i*0.28+k*2.4
 if(t0+1.05>exitAt-0.1){break}
 tl.fromTo(el,{opacity:0,strokeDashoffset:26},{opacity:0.9,strokeDashoffset:-100,duration:0.9,ease:"power1.inOut",immediateRender:false},t0)
 tl.to(el,{opacity:0,duration:0.15,ease:"none"},t0+0.9)
 }
 })
-tl.fromTo(".lt-text",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.4,stagger:0.05,ease:"power2.out"},start+0.1)
 document.querySelectorAll(".lt-vglow").forEach(function(el,i){
 const p=0.55+((i*7)%5)*0.16
-const st=start+1.35+((i*5)%7)*0.12
+const st=settle+((i*5)%7)*0.12
 const n=Math.max(0,Math.floor((driftEnd-st)/p)-1)
 tl.fromTo(el,{opacity:1,attr:{r:23}},{opacity:0.4,attr:{r:15},duration:p,ease:"sine.inOut",yoyo:true,repeat:n,immediateRender:false},st)
 })
 document.querySelectorAll(".lt-dot").forEach(function(el,i){
-tl.fromTo(el,{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},start+0.8+i*0.06)
 const d=0.8+((i*3)%5)*0.17
 const st=settle+((i*7)%9)*0.11
 const n=Math.max(0,Math.floor((driftEnd-st)/d)-1)
 tl.fromTo(el,{opacity:1},{opacity:0.06,duration:d,ease:"sine.inOut",yoyo:true,repeat:n,immediateRender:false},st)
 tl.fromTo(el,{x:0,y:0},{x:(((i*13)%9)-4)*4,y:(((i*5)%7)-3)*4,duration:driftEnd-settle,ease:"sine.inOut",immediateRender:false},settle)
 })
-tl.to(nodes.Q3,{x:633,y:116,duration:driftEnd-settle,ease:"power1.inOut"},settle)
-tl.to(nodes.Q4,{x:964,y:210,duration:driftEnd-settle,ease:"power1.inOut"},settle)
-tl.to(nodes.Q5,{x:830,y:257,duration:driftEnd-settle,ease:"power1.inOut"},settle)
-tl.to(nodes.Q6,{x:693,y:254,duration:driftEnd-settle,ease:"power1.inOut"},settle)
+function prand(n){const x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
+[nodes.Q3,nodes.Q4,nodes.Q5,nodes.Q6].forEach(function(node,i){
+const ang=prand(i*7.31+1.7)*Math.PI*2
+const mag=6+prand(i*3.17+0.4)*7
+const seg=2.6+prand(i*5.13+2.9)*1.6
+const ph=prand(i*9.71+4.3)*seg
+const n=Math.max(0,Math.floor((driftEnd-settle-ph)/seg)-1)
+tl.fromTo(node,{x:node.x,y:node.y},{x:node.x+Math.cos(ang)*mag,y:node.y+Math.sin(ang)*mag,duration:seg,ease:"sine.inOut",yoyo:true,repeat:n,immediateRender:false},settle+ph)
+})
 tl.eventCallback("onUpdate",render)
 tl.to("#lt-wrap",{opacity:0,duration:0.47,ease:"power2.in"},exitAt-0.03)
 window.__timelines["lower-third"]=tl

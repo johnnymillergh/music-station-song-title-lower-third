@@ -58,17 +58,17 @@ This writes `renders\lower-third.mov` (transparent background).
 | `-CreditLabel` | `作詞 作曲` | Small credit label |
 | `-CreditNames` | `Berryman, Buckland, Champion, Martin` | Credit names |
 | `-Artist` | `COLDPLAY` | Artist name |
-| `-Delay` | `1.2` | Seconds before the lower third starts to appear |
-| `-Hold` | `4.5` | Seconds it stays fully shown after the reveal |
+| `-Delay` | `1.2` | Seconds before the entrance begins; also scales its speed (larger = slower, longer entrance) |
+| `-Hold` | `4.5` | Seconds it stays after the reveal; the idle animation repeats in cycles across this time |
 | `-Output` | `renders\lower-third.mov` | Where the MOV is saved |
 | `-Resolution` | `1080p` | Output size preset (see below) |
 
 ### Timing
 
-- `-Delay` controls when the lower third appears (its entrance).
-- `-Hold` controls how long it stays up after it has revealed.
+- `-Delay` sets both when the entrance begins and how fast it plays. The entrance pace scales with `-Delay` (relative to the 1.2 s default, clamped 0.6–3×), so a larger delay gives a slower, longer crystal build and text reveal.
+- `-Hold` sets how long the graphic stays after the reveal. The idle motion — the interior-facet drift, node glow, and sparkle passes — repeats in cycles, so a longer hold plays more cycles rather than one stretched-out animation.
 
-For a slower BPM song that needs the lower third on screen longer, raise `-Hold`. To have it come in later, raise `-Delay`. The rendered MOV starts at the entrance, so the `-Hold` value is the main lever for total length.
+For a slower BPM song, raise `-Hold` to keep it on screen longer; raise `-Delay` to bring it in later (and slower). The rendered MOV starts at the entrance.
 
 The full composition in `index.html` is fixed to the 8.01-second source clip and mounts the graphic for the same 8.01 s, so a `-Hold` that would run past the clip end is cut there. Use this script for longer holds.
 
