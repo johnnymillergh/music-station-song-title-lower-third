@@ -156,18 +156,6 @@
 <circle data-hf-id="hf-47tw" class="lt-core" data-n="Q5" r="5" fill="#fff" opacity="0" />
 <circle data-hf-id="hf-mc0z" class="lt-core" data-n="Q6" r="5" fill="#fff" opacity="0" />
 </g>
-<g data-hf-id="hf-7qow" id="lt-worms">
-<g data-hf-id="hf-n3us" class="lt-dot" opacity="0"><circle data-hf-id="hf-75pw" cx="930" cy="219" r="17" fill="url(#lt-wg-cyan)" /><circle data-hf-id="hf-vbn5" cx="930" cy="219" r="3.4" fill="#DDEEF9" /></g>
-<g data-hf-id="hf-vgqk" class="lt-dot" opacity="0"><circle data-hf-id="hf-g798" cx="445" cy="238" r="17" fill="url(#lt-wg-cyan)" /><circle data-hf-id="hf-6pvt" cx="445" cy="238" r="3.4" fill="#DDEEF9" /></g>
-<g data-hf-id="hf-u9th" class="lt-dot" opacity="0"><circle data-hf-id="hf-t7pi" cx="560" cy="230" r="17" fill="url(#lt-wg-cyan)" /><circle data-hf-id="hf-4ptj" cx="560" cy="230" r="3.4" fill="#DDEEF9" /></g>
-<g data-hf-id="hf-uo4i" class="lt-dot" opacity="0"><circle data-hf-id="hf-ryvr" cx="640" cy="140" r="17" fill="url(#lt-wg-lav)" /><circle data-hf-id="hf-gy9s" cx="640" cy="140" r="3.4" fill="#DDEEF9" /></g>
-<g data-hf-id="hf-wnnn" class="lt-dot" opacity="0"><circle data-hf-id="hf-ieyn" cx="330" cy="250" r="17" fill="url(#lt-wg-cyan)" /><circle data-hf-id="hf-3blk" cx="330" cy="250" r="3.4" fill="#DDEEF9" /></g>
-<g data-hf-id="hf-x1yo" class="lt-dot" opacity="0"><circle data-hf-id="hf-dh8o" cx="1020" cy="120" r="17" fill="url(#lt-wg-violet)" /><circle data-hf-id="hf-5nxp" cx="1020" cy="120" r="3.4" fill="#DDEEF9" /></g>
-<g data-hf-id="hf-vv1l" class="lt-dot" opacity="0"><circle data-hf-id="hf-ownc" cx="400" cy="130" r="17" fill="url(#lt-wg)" /><circle data-hf-id="hf-gn1p" cx="400" cy="130" r="3.4" fill="#DDEEF9" /></g>
-<g data-hf-id="hf-w9cm" class="lt-dot" opacity="0"><circle data-hf-id="hf-3nzd" cx="790" cy="175" r="17" fill="url(#lt-wg-lav)" /><circle data-hf-id="hf-czjy" cx="790" cy="175" r="3.4" fill="#DDEEF9" /></g>
-<g data-hf-id="hf-rvzb" class="lt-dot" opacity="0"><circle data-hf-id="hf-4br8" cx="150" cy="150" r="17" fill="url(#lt-wg-magenta)" /><circle data-hf-id="hf-tsn5" cx="150" cy="150" r="3.4" fill="#DDEEF9" /></g>
-<g data-hf-id="hf-saac" class="lt-dot" opacity="0"><circle data-hf-id="hf-1hg1" cx="1100" cy="205" r="17" fill="url(#lt-wg-magenta)" /><circle data-hf-id="hf-th4m" cx="1100" cy="205" r="3.4" fill="#DDEEF9" /></g>
-</g>
 </svg>
 <svg data-hf-id="hf-h48x" class="lt-svg" viewBox="0 0 1240 280">
 <g data-hf-id="hf-e0cf" id="lt-rays">
@@ -288,9 +276,6 @@ document.querySelectorAll(".lt-part").forEach(function(el){
 el.setAttribute("cx",mapX(parseFloat(el.getAttribute("cx"))))
 el.setAttribute("data-dx",parseFloat(el.getAttribute("data-dx"))*k)
 })
-document.querySelectorAll("#lt-worms circle").forEach(function(el){
-el.setAttribute("cx",mapX(parseFloat(el.getAttribute("cx"))))
-})
 document.getElementById("lt-logo").style.left=(mapX(253)-22)+"px"
 document.getElementById("lt-glint").style.left=(mapX(253)-100)+"px"
 document.querySelectorAll(".lt-ring").forEach(function(el){el.style.left=(mapX(253)-50)+"px"})
@@ -344,12 +329,43 @@ entryTl.fromTo("#lt-ring-c",{scale:0.3,opacity:0.5},{scale:2.4,opacity:0,duratio
 document.querySelectorAll(".lt-ray").forEach(function(el,i){
 entryTl.fromTo(el,{strokeDashoffset:22,opacity:1},{strokeDashoffset:-100,opacity:0,duration:0.55+(i%3)*0.12,ease:"power2.out"},0.04+(i%4)*0.03)
 })
+const floatDots=[
+{x:mapX(930),y:219,fill:"url(#lt-wg-cyan)"},
+{x:mapX(445),y:238,fill:"url(#lt-wg-cyan)"},
+{x:mapX(560),y:230,fill:"url(#lt-wg-cyan)"},
+{x:mapX(640),y:140,fill:"url(#lt-wg-lav)"},
+{x:mapX(330),y:250,fill:"url(#lt-wg-cyan)"},
+{x:mapX(1020),y:120,fill:"url(#lt-wg-violet)"},
+{x:mapX(400),y:130,fill:"url(#lt-wg)"},
+{x:mapX(790),y:175,fill:"url(#lt-wg-lav)"},
+{x:mapX(150),y:150,fill:"url(#lt-wg-magenta)"},
+{x:mapX(1100),y:205,fill:"url(#lt-wg-magenta)"}
+]
+// particle index -> floating-dot index; these 10 particles become the drifting dot glows.
+const dotSeed={0:0,1:1,29:2,26:3,2:4,27:5,24:6,25:7,17:8,28:9}
+const floatSeeds=[]
 document.querySelectorAll(".lt-part").forEach(function(el,i){
+const di=dotSeed[i]
+if(di!==undefined){
+const dot=floatDots[di]
+el.setAttribute("fill",dot.fill)
+const pStart=0.08+(i%5)*0.04
+const arrive=0.8+di*0.06+0.05
+const flight=Math.max(0.25,arrive-pStart)
+const dx=dot.x-parseFloat(el.getAttribute("cx"))
+const dy=dot.y-parseFloat(el.getAttribute("cy"))
+const startR=parseFloat(el.getAttribute("r"))
+entryTl.fromTo(el,{x:0,y:0},{x:dx,y:dy,duration:flight,ease:"power2.out"},pStart)
+entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.06,ease:"none"},pStart)
+entryTl.fromTo(el,{attr:{r:startR}},{attr:{r:17},duration:0.3,ease:"power2.out",immediateRender:false},arrive-0.25)
+floatSeeds.push({el:el,dx:dx,dy:dy,i:di})
+}else{
 const t0=0.05+(i%6)*0.025
 const d=0.75+(i%5)*0.14
 entryTl.fromTo(el,{x:0,y:0},{x:parseFloat(el.dataset.dx),y:parseFloat(el.dataset.dy),duration:d,ease:"power3.out"},t0)
 entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.06,ease:"none"},t0)
 entryTl.fromTo(el,{opacity:1},{opacity:0,duration:d-0.06,ease:"power1.in",immediateRender:false},t0+0.06)
+}
 })
 entryTl.fromTo("#lt-neon-halo",{opacity:0},{opacity:0.9,duration:0.35,ease:"power2.in"},0.55)
 entryTl.to("#lt-neon-halo",{opacity:0.35,duration:0.9,ease:"power2.out"},1.0)
@@ -360,9 +376,6 @@ entryTl.fromTo(el,{opacity:0,strokeDashoffset:26},{opacity:1,strokeDashoffset:-1
 entryTl.to(el,{opacity:0,duration:0.1,ease:"none"},1.15+i*0.09)
 })
 entryTl.fromTo(".lt-text",{opacity:0,filter:"blur(6px)"},{opacity:1,filter:"blur(0px)",duration:0.4,stagger:0.05,ease:"power2.out"},0.1)
-document.querySelectorAll(".lt-dot").forEach(function(el,i){
-entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.4,ease:"power1.out"},0.8+i*0.06)
-})
 entryTl.timeScale(1/pace)
 tl.add(entryTl,start)
 document.querySelectorAll(".lt-streak").forEach(function(el,i){
@@ -379,12 +392,13 @@ const st=settle+((i*5)%7)*0.12
 const n=Math.max(0,Math.floor((driftEnd-st)/p)-1)
 tl.fromTo(el,{opacity:1,attr:{r:23}},{opacity:0.4,attr:{r:15},duration:p,ease:"sine.inOut",yoyo:true,repeat:n,immediateRender:false},st)
 })
-document.querySelectorAll(".lt-dot").forEach(function(el,i){
+floatSeeds.forEach(function(s){
+const i=s.i
 const d=0.8+((i*3)%5)*0.17
 const st=settle+((i*7)%9)*0.11
 const n=Math.max(0,Math.floor((driftEnd-st)/d)-1)
-tl.fromTo(el,{opacity:1},{opacity:0.06,duration:d,ease:"sine.inOut",yoyo:true,repeat:n,immediateRender:false},st)
-tl.fromTo(el,{x:0,y:0},{x:(((i*13)%9)-4)*4,y:(((i*5)%7)-3)*4,duration:driftEnd-settle,ease:"sine.inOut",immediateRender:false},settle)
+tl.fromTo(s.el,{opacity:1},{opacity:0.06,duration:d,ease:"sine.inOut",yoyo:true,repeat:n,immediateRender:false},st)
+tl.fromTo(s.el,{x:s.dx,y:s.dy},{x:s.dx+(((i*13)%9)-4)*4,y:s.dy+(((i*5)%7)-3)*4,duration:driftEnd-settle,ease:"sine.inOut",immediateRender:false},settle)
 })
 function prand(n){const x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
 [nodes.Q3,nodes.Q4,nodes.Q5,nodes.Q6].forEach(function(node,i){
