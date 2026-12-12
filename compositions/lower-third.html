@@ -122,10 +122,11 @@
 <line data-hf-id="hf-w5ez" class="lt-streak" data-a="Q6" data-b="Q4" pathLength="100" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="26 174" stroke-dashoffset="26" opacity="0" />
 </g>
 </g>
+<!-- P0/P1/P2/Q1 are morphed from explosion particles; the original circles stay hidden to preserve timing. -->
 <g data-hf-id="hf-pylk" id="lt-verts">
-<circle data-hf-id="hf-4bog" class="lt-vglow" data-n="P0" r="23" fill="url(#lt-vg-cyan)" opacity="0" />
-<circle data-hf-id="hf-0evl" class="lt-vglow" data-n="P1" r="23" fill="url(#lt-vg-cyan)" opacity="0" />
-<circle data-hf-id="hf-0jeu" class="lt-vglow" data-n="P2" r="23" fill="url(#lt-vg-cyan)" opacity="0" />
+<circle data-hf-id="hf-4bog" class="lt-vglow lt-vert-morph" data-n="P0" r="23" fill="url(#lt-vg-cyan)" opacity="0" />
+<circle data-hf-id="hf-0evl" class="lt-vglow lt-vert-morph" data-n="P1" r="23" fill="url(#lt-vg-cyan)" opacity="0" />
+<circle data-hf-id="hf-0jeu" class="lt-vglow lt-vert-morph" data-n="P2" r="23" fill="url(#lt-vg-cyan)" opacity="0" />
 <circle data-hf-id="hf-sumf" class="lt-vglow" data-n="P3" r="23" fill="url(#lt-vg)" opacity="0" />
 <circle data-hf-id="hf-usjo" class="lt-vglow" data-n="P4" r="23" fill="url(#lt-vg-lav)" opacity="0" />
 <circle data-hf-id="hf-e2f9" class="lt-vglow" data-n="P5" r="23" fill="url(#lt-vg)" opacity="0" />
@@ -133,15 +134,15 @@
 <circle data-hf-id="hf-m9rv" class="lt-vglow" data-n="P7" r="23" fill="url(#lt-vg-cyan)" opacity="0" />
 <circle data-hf-id="hf-4lo8" class="lt-vglow" data-n="P8" r="23" fill="url(#lt-vg-magenta)" opacity="0" />
 <circle data-hf-id="hf-ggsp" class="lt-vglow" data-n="P9" r="23" fill="url(#lt-vg-cyan)" opacity="0" />
-<circle data-hf-id="hf-uidy" class="lt-vglow" data-n="Q1" r="23" fill="url(#lt-vg-cyan)" opacity="0" />
+<circle data-hf-id="hf-uidy" class="lt-vglow lt-vert-morph" data-n="Q1" r="23" fill="url(#lt-vg-cyan)" opacity="0" />
 <circle data-hf-id="hf-l6u9" class="lt-vglow" data-n="Q2" r="23" fill="url(#lt-vg)" opacity="0" />
 <circle data-hf-id="hf-r2nk" class="lt-vglow" data-n="Q3" r="23" fill="url(#lt-vg-white)" opacity="0" />
 <circle data-hf-id="hf-iqq3" class="lt-vglow" data-n="Q4" r="23" fill="url(#lt-vg-violet)" opacity="0" />
 <circle data-hf-id="hf-2itm" class="lt-vglow" data-n="Q5" r="23" fill="url(#lt-vg-lav)" opacity="0" />
 <circle data-hf-id="hf-jvx1" class="lt-vglow" data-n="Q6" r="23" fill="url(#lt-vg-cyan)" opacity="0" />
-<circle data-hf-id="hf-o262" class="lt-core" data-n="P0" r="5" fill="#fff" opacity="0" />
-<circle data-hf-id="hf-1o13" class="lt-core" data-n="P1" r="5" fill="#fff" opacity="0" />
-<circle data-hf-id="hf-s8uw" class="lt-core" data-n="P2" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-o262" class="lt-core lt-vert-morph" data-n="P0" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-1o13" class="lt-core lt-vert-morph" data-n="P1" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-s8uw" class="lt-core lt-vert-morph" data-n="P2" r="5" fill="#fff" opacity="0" />
 <circle data-hf-id="hf-s619" class="lt-core" data-n="P3" r="5" fill="#fff" opacity="0" />
 <circle data-hf-id="hf-h7fa" class="lt-core" data-n="P4" r="5" fill="#fff" opacity="0" />
 <circle data-hf-id="hf-f2cz" class="lt-core" data-n="P5" r="5" fill="#fff" opacity="0" />
@@ -149,7 +150,7 @@
 <circle data-hf-id="hf-z6kp" class="lt-core" data-n="P7" r="5" fill="#fff" opacity="0" />
 <circle data-hf-id="hf-2jv6" class="lt-core" data-n="P8" r="5" fill="#fff" opacity="0" />
 <circle data-hf-id="hf-6tdr" class="lt-core" data-n="P9" r="5" fill="#fff" opacity="0" />
-<circle data-hf-id="hf-abew" class="lt-core" data-n="Q1" r="5" fill="#fff" opacity="0" />
+<circle data-hf-id="hf-abew" class="lt-core lt-vert-morph" data-n="Q1" r="5" fill="#fff" opacity="0" />
 <circle data-hf-id="hf-xu1j" class="lt-core" data-n="Q2" r="5" fill="#fff" opacity="0" />
 <circle data-hf-id="hf-amei" class="lt-core" data-n="Q3" r="5" fill="#fff" opacity="0" />
 <circle data-hf-id="hf-ccqh" class="lt-core" data-n="Q4" r="5" fill="#fff" opacity="0" />
@@ -303,6 +304,7 @@ const c=centre([el.dataset.a,el.dataset.b])
 entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.3,ease:"power1.out"},0.08+delayAt(c,i,0.7))
 })
 document.querySelectorAll("#lt-verts circle[data-n]").forEach(function(el,i){
+if(el.classList.contains("lt-vert-morph")) return
 const c=centre([el.dataset.n])
 entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.25,ease:"power1.out"},0.08+delayAt(c,i+5,0.7))
 })
@@ -344,8 +346,13 @@ const floatDots=[
 // particle index -> floating-dot index; these 10 particles become the drifting dot glows.
 const dotSeed={0:0,1:1,29:2,26:3,2:4,27:5,24:6,25:7,17:8,28:9}
 const floatSeeds=[]
+const vertexNames=["P0","P1","P2","P3","P4","P5","P6","P7","P8","P9","Q1","Q2","Q3","Q4","Q5","Q6"]
+// particle index -> left-vertex index (P0=0,P1=1,P2=2,Q1=10); these particles become the left glows.
+const vertexSeed={12:0,13:1,19:2,21:10}
+const vertexSeeds=[]
 document.querySelectorAll(".lt-part").forEach(function(el,i){
 const di=dotSeed[i]
+const vi=vertexSeed[i]
 if(di!==undefined){
 const dot=floatDots[di]
 el.setAttribute("fill",dot.fill)
@@ -359,6 +366,23 @@ entryTl.fromTo(el,{x:0,y:0},{x:dx,y:dy,duration:flight,ease:"power2.out"},pStart
 entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.06,ease:"none"},pStart)
 entryTl.fromTo(el,{attr:{r:startR}},{attr:{r:17},duration:0.3,ease:"power2.out",immediateRender:false},arrive-0.25)
 floatSeeds.push({el:el,dx:dx,dy:dy,i:di})
+}else if(vi!==undefined){
+const name=vertexNames[vi]
+const n=nodes[name]
+const glow=document.querySelector('.lt-vglow[data-n="'+name+'"]')
+const pStart=0.08+(i%5)*0.04
+const arrive=Math.max(pStart+0.25,0.08+delayAt(centre([name]),vi+5,0.7)+0.05)
+const flight=arrive-pStart
+const dx=mapX(n.x)-parseFloat(el.getAttribute("cx"))
+const dy=n.y-parseFloat(el.getAttribute("cy"))
+const startR=parseFloat(el.getAttribute("r"))
+const glowFill=glow.getAttribute("fill")||"url(#lt-vg-cyan)"
+el.setAttribute("fill","#DFF8FF")
+entryTl.fromTo(el,{x:0,y:0},{x:dx,y:dy,duration:flight,ease:"power2.out"},pStart)
+entryTl.fromTo(el,{opacity:0},{opacity:1,duration:0.06,ease:"none"},pStart)
+entryTl.set(el,{attr:{fill:glowFill}},arrive)
+entryTl.fromTo(el,{attr:{r:startR}},{attr:{r:23},duration:0.3,ease:"power2.out",immediateRender:false},arrive)
+vertexSeeds.push({el:el,i:vi})
 }else{
 el.setAttribute("fill",["#fff","#EAFBFF","#CFF6FF"][i%3])
 const t0=0.05+(i%6)*0.025
@@ -388,10 +412,18 @@ tl.to(el,{opacity:0,duration:0.15,ease:"none"},t0+0.9)
 }
 })
 document.querySelectorAll(".lt-vglow").forEach(function(el,i){
+if(el.classList.contains("lt-vert-morph")) return
 const p=0.55+((i*7)%5)*0.16
 const st=settle+((i*5)%7)*0.12
 const n=Math.max(0,Math.floor((driftEnd-st)/p)-1)
 tl.fromTo(el,{opacity:1,attr:{r:23}},{opacity:0.4,attr:{r:15},duration:p,ease:"sine.inOut",yoyo:true,repeat:n,immediateRender:false},st)
+})
+vertexSeeds.forEach(function(s){
+const i=s.i
+const p=0.55+((i*7)%5)*0.16
+const st=settle+((i*5)%7)*0.12
+const n=Math.max(0,Math.floor((driftEnd-st)/p)-1)
+tl.fromTo(s.el,{opacity:1,attr:{r:23}},{opacity:0.4,attr:{r:15},duration:p,ease:"sine.inOut",yoyo:true,repeat:n,immediateRender:false},st)
 })
 floatSeeds.forEach(function(s){
 const i=s.i
